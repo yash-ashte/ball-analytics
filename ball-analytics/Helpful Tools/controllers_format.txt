@@ -1,0 +1,114 @@
+// +FILE+.dart (FOLDER LOCATION)
+// +FILE+ Controllers: START
+
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+// ----------------------------------------------------------------------------------------------
+// 1. IMPORT PACKAGES AND MODELS =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+// 1.1 IMPORT PACKAGES
+import 'package:flutter/material.dart';
+// 1.2 IMPORT MODELS
+// import '/Models/+FILENAME+.dart';
+// import '/Models/+FILENAME+.dart';
+// import '/Models/+FILENAME+.dart';
+/// ---------------------------------------------------------------------------------------------
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+// ----------------------------------------------------------------------------------------------
+// 2. CONTROLS LOGIC AND FUNCTIONS BEHIND DATA MODELS AND USER INTERFACE =-=-=-=-=-=-=-=-=-=-=-=-
+
+// EXAMPLE BELOW
+
+// 2.1 Define Controller Class and Define Variables
+class MyTeamController extends ChangeNotifier {
+  // TextEditingControllers for team info
+  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+  final TextEditingController teamNameController = TextEditingController();
+  final TextEditingController teamLocationController = TextEditingController();
+
+// 2.2 Add Local State Variables (IMPORTED FROM DATA MODELS)
+  TeamData? myTeam;
+  List<OpponentData> opponents = [];
+  List<ScheduleData> schedules = [];
+
+// 2.3 Create View Model Instances
+  final MyTeamViewModel teamViewModel = MyTeamViewModel();
+  final OpponentViewModel opponentViewModel = OpponentViewModel();
+  final ScheduleViewModel scheduleViewModel = ScheduleViewModel();
+
+// 2.4 Fetch Data from SUPABASE (SUPABASE->SERVICES->MODELS->CONTROLLERS->UI)
+  Future<void> fetchTeamData() async {
+    try {
+      final team = await teamViewModel.getTeam();
+      if (team != null) {
+        myTeam = team;
+        teamNameController.text = team.name;
+        teamLocationController.text = team.location;
+        notifyListeners();
+      }
+    } catch (e) {
+      print('Error fetching team data: $e');
+    }
+  }
+
+  Future<void> fetchOpponents() async {
+    try {
+      opponents = await opponentViewModel.getOpponents();
+      notifyListeners();
+    } catch (e) {
+      print('Error fetching opponents: $e');
+    }
+  }
+
+  Future<void> fetchSchedules() async {
+    try {
+      schedules = await scheduleViewModel.getSchedules();
+      notifyListeners();
+    } catch (e) {
+      print('Error fetching schedules: $e');
+    }
+  }
+
+// 2.5 Creates or Updates to SUPABASE (UI->CONTROLLERS->MODELS->SERVICES->SUPABASE)
+  Future<void> createOrUpdateTeam() async {
+    final name = teamNameController.text.trim();
+    final location = teamLocationController.text.trim();
+
+    try {
+      if (myTeam == null) {
+        final newTeam = await teamViewModel.createTeam(
+          name: name,
+          location: location,
+        );
+        myTeam = newTeam;
+      } else {
+        final updatedTeam = TeamData(
+          id: myTeam!.id,
+          createdAt: myTeam!.createdAt,
+          name: name,
+          location: location,
+        );
+        final result = await teamViewModel.updateTeam(updatedTeam);
+        myTeam = result;
+      }
+      notifyListeners();
+    } catch (e) {
+      print('Error creating/updating team: $e');
+      // Optionally, you could propagate this error to the UI
+    }
+  }
+
+// 2.6 Dispose Controllers when Done with Functions and Logic
+  @override
+  void dispose() {
+    // Dispose your controllers when done
+    teamNameController.dispose();
+    teamLocationController.dispose();
+    super.dispose();
+  }
+}
+/// ---------------------------------------------------------------------------------------------
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+// +FILE+ Controllers: END

@@ -1,0 +1,28 @@
+// +FILE+.dart (FOLDER LOCATION)
+// +FILE+ Services: START
+
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+// ----------------------------------------------------------------------------------------------
+// 1. IMPORT SUPABASE PACKAGE AND MODEL FILE =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+// 1.1 IMPORT PACKAGES
+import 'package:supabase_flutter/supabase_flutter.dart'; // Connects Flutter with Supabase to App
+// 1.2 IMPORT MODELS
+import '/Models/+FILENAME.dart+';             // Imports Model Team Data to Connect with Supabase
+/// ---------------------------------------------------------------------------------------------
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+// ----------------------------------------------------------------------------------------------
+// 2. CREATE A SERVICE CLASS TO COMMUNICATE WITH SUPABASE AND PERFORM OPERATIONS =-=-=-=-=-=-=-=-
+class +FILE+DataService {
+  final SupabaseClient _client = Supabase.instance.client;
+
+  // ADD ELEMENTS TO COMMUNICATE BETWEEN SUPABASE AND DATA MODEL
+
+}
+
+/// ---------------------------------------------------------------------------------------------
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+// +FILE+ Services: END

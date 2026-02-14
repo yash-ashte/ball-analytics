@@ -1,0 +1,83 @@
+// +FILE+.dart (FOLDER LOCATION)
+// +FILE+ Models: START
+
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+// ----------------------------------------------------------------------------------------------
+// 1. IMPORT SERVICES =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+//import/Services/+FILENAME.dart+';
+/// ---------------------------------------------------------------------------------------------
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+// ----------------------------------------------------------------------------------------------
+// 2. DEFINE CLASS OF DATA AND MAPPING FROM AND TO JSON (GET SUPABASE NAMES CORRECT) =-=-=-=-=-=-
+class TeamData {
+  // 2.1 DEFINE CLASS OF DATA THAT REPRESENTS DATA TABLES IN SUPABASE
+  final int? id;              // ALWAYS INCLUDE THIS
+  final DateTime? createdAt;  //ALWAYS INCLUDE THIS
+  // final String name;       // EXAMPLE
+  // final String location;   //EXAMPLE
+
+  TeamData({
+    this.id,                  // ALWAYS INCLUDE THIS
+    this.createdAt,           // ALWAYS INCLUDE THIS
+    required this.name,       // REQUIRED EXAMPLE
+    this.location,            // UNREQUIRED EXAMPLE
+  });
+  // 2.2 MAPPING DATA FROM JSON TO JSON SO DATA IS READABLE BY SUPABASE
+    factory TeamData.fromJson(Map<String, dynamic> json) {
+    return TeamData(
+      id: json['id'] as int?,
+      createdAt: json['created_at'] != null
+          ? DateTime.parse(json['created_at'])
+          : null,
+      name: json['name'] as String,
+      location: json['location'] as String,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'name': name,
+      'location': location,
+    };
+  }
+}
+/// ---------------------------------------------------------------------------------------------
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+// ----------------------------------------------------------------------------------------------
+// 3. CREATING MODEL FOR VIEW (RUNS BACKGROUND OPERATIONS OF VIEW) =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+class +FILENAME+ViewModel {
+  final TeamDataService _teamDataService = TeamDataService();
+
+// EXAMPLES BELOW
+
+  Future<TeamData?> getTeam() async {
+    final teams = await _teamDataService.getTeamData();
+    if (teams.isNotEmpty) {
+      return teams.first;
+    }
+    return null;
+  }
+
+  Future<TeamData> createTeam({
+    required String name,
+    required String location,
+    String? logo,
+    String? year,
+  }) async {
+    final teamData = TeamData(name: name, location: location, logo: logo, year: year);
+    return await _teamDataService.createTeam(teamData);
+  }
+
+  Future<TeamData> updateTeam(TeamData teamData) async {
+    return await _teamDataService.updateTeam(teamData);
+  }
+}
+/// ---------------------------------------------------------------------------------------------
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+// +FILE+ Models: END
